@@ -1,15 +1,14 @@
 meta:
-  environment: docker
+  environment: csharp
   toolchain:
-    name: docker
+    name: dotnet
+    version: 10.0
+
 build:
-  dockerfile: Dockerfile
-  skip: false
+  # Укажите имя вашего .csproj файла (если он один в корне, строку можно убрать)
+  buildFileName: WorkPlanner.Api.csproj
+
 run:
-  image: null
-  command: null
-  args: null
-  persistenceMount: /data
+  # Имя скомпилированной dll (обычно совпадает с именем проекта)
+  assemblyName: WorkPlanner.Api.dll
   containerPort: 8080
-  singleton: true
-  zeroDowntime: false
