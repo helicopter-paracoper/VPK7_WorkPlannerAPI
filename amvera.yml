@@ -2,13 +2,13 @@ meta:
   environment: csharp
   toolchain:
     name: dotnet
-    version: 10.0
-
+    version: "10.0"
 build:
-  # Укажите имя вашего .csproj файла (если он один в корне, строку можно убрать)
-  buildFileName: WorkPlanner.Api.csproj
-
+  image: null
 run:
-  # Имя скомпилированной dll (обычно совпадает с именем проекта)
-  assemblyName: WorkPlanner.Api.dll
+  image: null
+  buildFileName: null
+  persistenceMount: /data
   containerPort: 8080
+  singleton: true
+  zeroDowntime: false
