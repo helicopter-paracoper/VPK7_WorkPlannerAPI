@@ -1,0 +1,165 @@
+@baseUrl = http://localhost:5042
+
+### 01 · Все нормы · 200
+GET {{baseUrl}}/api/v1/workplan/norms
+
+### 02 · Только стены · 200
+GET {{baseUrl}}/api/v1/workplan/norms/walls
+
+### 03 · Нет поверхности · 404
+GET {{baseUrl}}/api/v1/workplan/norms/roof
+
+### 04 · Флизелиновые обои · 200
+POST {{baseUrl}}/api/v1/workplan/calculate
+Content-Type: application/json
+
+{
+  "walls": {
+    "area": 36,
+    "workType": "wallpapering",
+    "material": "nonwoven"
+  }
+}
+
+### 05 · Виниловые обои · 200
+POST {{baseUrl}}/api/v1/workplan/calculate
+Content-Type: application/json
+
+{
+  "walls": {
+    "area": 36,
+    "workType": "wallpapering",
+    "material": "vinyl"
+  }
+}
+
+### 06 · Три поверхности · 200
+POST {{baseUrl}}/api/v1/workplan/calculate
+Content-Type: application/json
+
+{
+  "ceiling": {
+    "area": 12,
+    "workType": "painting",
+    "material": "waterBased"
+  },
+  "walls": {
+    "area": 36,
+    "workType": "wallpapering",
+    "material": "nonwoven"
+  },
+  "floor": {
+    "area": 12,
+    "workType": "tiling",
+    "material": "ceramic"
+  },
+  "bufferPercent": 10
+}
+
+### 07 · Пустая комната · 400
+POST {{baseUrl}}/api/v1/workplan/calculate
+Content-Type: application/json
+
+{}
+
+### 08 · Обои на полу · 400
+POST {{baseUrl}}/api/v1/workplan/calculate
+Content-Type: application/json
+
+{
+  "floor": {
+    "area": 36,
+    "workType": "wallpapering",
+    "material": "nonwoven"
+  }
+}
+
+### 09 · Площадь равна нулю · 400
+POST {{baseUrl}}/api/v1/workplan/calculate
+Content-Type: application/json
+
+{
+  "walls": {
+    "area": 0,
+    "workType": "wallpapering",
+    "material": "nonwoven"
+  }
+}
+
+### 10 · Резерв 51 % · 400
+POST {{baseUrl}}/api/v1/workplan/calculate
+Content-Type: application/json
+
+{
+  "walls": {
+    "area": 36,
+    "workType": "wallpapering",
+    "material": "nonwoven"
+  },
+  "bufferPercent": 51
+}
+
+### 11 · Справочники · 200
+GET {{baseUrl}}/api/v1/room/norms
+
+### 12 · Итог комнаты · 200
+POST {{baseUrl}}/api/v1/room/calculate
+Content-Type: application/json
+
+{
+  "ceiling": {
+    "area": 12,
+    "workType": "painting",
+    "material": "waterBased"
+  },
+  "walls": {
+    "area": 36,
+    "workType": "wallpapering",
+    "material": "nonwoven"
+  },
+  "floor": {
+    "area": 12,
+    "workType": "tiling",
+    "material": "ceramic"
+  },
+  "bufferPercent": 0,
+  "reservePercent": 10,
+  "roundToPack": true,
+  "includeEstimate": false
+}
+
+### 13 · Общая краска · 200
+POST {{baseUrl}}/api/v1/room/calculate
+Content-Type: application/json
+
+{
+  "ceiling": {
+    "area": 8,
+    "workType": "painting",
+    "material": "waterBased"
+  },
+  "walls": {
+    "area": 8,
+    "workType": "painting",
+    "material": "waterBased"
+  }
+}
+
+### 14 · Нет поверхностей · 400
+POST {{baseUrl}}/api/v1/room/calculate
+Content-Type: application/json
+
+{}
+
+### 15 · Смета для плитки · 200
+POST {{baseUrl}}/api/v1/room/calculate
+Content-Type: application/json
+
+{
+  "floor": {
+    "area": 12,
+    "workType": "tiling",
+    "material": "ceramic"
+  },
+  "includeEstimate": true
+}

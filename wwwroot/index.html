@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Отделка комнаты · время и материалы</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9 16 2l13 7v14l-13 7-13-7zM3 9l13 7 13-7M16 16v14M3 23l13-7 13 7"/></svg>План ремонта</strong>
+<label id="host">Основной API <select id="server"></select></label></header>
+<h1>Отделка одной комнаты</h1>
+<p>Укажите площадь каждой поверхности. Из площади стен заранее вычтите окна и двери.</p>
+<div id="alert" role="alert"></div>
+<div class="columns">
+<form id="room">
+<div id="rows"></div>
+<div class="pair">
+<label>Запас материала, %<input type="number" id="reserve" required min="0" max="30" value="10"></label>
+<label>Резерв времени, %<input type="number" id="buffer" required min="0" max="50" value="0"></label>
+</div>
+<label class="opt"><input type="checkbox" id="pack" checked>Округлять до целых упаковок</label>
+<label class="opt"><input type="checkbox" id="estimate">Запросить смету в Estimate Calculator</label>
+<small id="state"></small>
+<button id="go" disabled>Рассчитать комнату</button>
+</form>
+<div>
+<aside aria-live="polite">
+<h2>Время на отделку</h2><div id="time">—</div>
+<div id="days"></div><div id="timeline"></div>
+</aside>
+<article><h2>Что купить</h2><div id="supplies">Заполните форму для расчёта.</div>
+<div id="money"></div></article>
+<small>Учебные нормы для подготовленных поверхностей. Работы выполняются последовательно. Высыхание и перерывы в расчёт не входят.</small>
+</div>
+</div>
+<details><summary id="trace">Показать запрос и ответ</summary><pre id="raw"></pre></details>
+</main>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,237 @@
+[
+  {
+    "name": "01 · Все нормы",
+    "path": "/api/v1/workplan/norms",
+    "body": null,
+    "status": 200,
+    "expected": {
+      "length": 10,
+      "0.surface": "ceiling"
+    }
+  },
+  {
+    "name": "02 · Только стены",
+    "path": "/api/v1/workplan/norms/walls",
+    "body": null,
+    "status": 200,
+    "expected": {
+      "length": 5,
+      "0.surface": "walls"
+    }
+  },
+  {
+    "name": "03 · Нет поверхности",
+    "path": "/api/v1/workplan/norms/roof",
+    "body": null,
+    "status": 404,
+    "expected": {
+      "message": "Поверхность не найдена."
+    }
+  },
+  {
+    "name": "04 · Флизелиновые обои",
+    "path": "/api/v1/workplan/calculate",
+    "body": {
+      "walls": {
+        "area": 36,
+        "workType": "wallpapering",
+        "material": "nonwoven"
+      }
+    },
+    "status": 200,
+    "expected": {
+      "totalMinutes": 720,
+      "workingDays": 2,
+      "items.0.material": "nonwoven"
+    }
+  },
+  {
+    "name": "05 · Виниловые обои",
+    "path": "/api/v1/workplan/calculate",
+    "body": {
+      "walls": {
+        "area": 36,
+        "workType": "wallpapering",
+        "material": "vinyl"
+      }
+    },
+    "status": 200,
+    "expected": {
+      "totalMinutes": 900
+    }
+  },
+  {
+    "name": "06 · Три поверхности",
+    "path": "/api/v1/workplan/calculate",
+    "body": {
+      "ceiling": {
+        "area": 12,
+        "workType": "painting",
+        "material": "waterBased"
+      },
+      "walls": {
+        "area": 36,
+        "workType": "wallpapering",
+        "material": "nonwoven"
+      },
+      "floor": {
+        "area": 12,
+        "workType": "tiling",
+        "material": "ceramic"
+      },
+      "bufferPercent": 10
+    },
+    "status": 200,
+    "expected": {
+      "totalMinutes": 1505,
+      "workingDays": 4,
+      "bufferMinutes": 137
+    }
+  },
+  {
+    "name": "07 · Пустая комната",
+    "path": "/api/v1/workplan/calculate",
+    "body": {},
+    "status": 400,
+    "expected": {
+      "message": "Выберите хотя бы одну поверхность."
+    }
+  },
+  {
+    "name": "08 · Обои на полу",
+    "path": "/api/v1/workplan/calculate",
+    "body": {
+      "floor": {
+        "area": 36,
+        "workType": "wallpapering",
+        "material": "nonwoven"
+      }
+    },
+    "status": 400,
+    "expected": {
+      "message": "Недопустимая работа или материал для floor"
+    }
+  },
+  {
+    "name": "09 · Площадь равна нулю",
+    "path": "/api/v1/workplan/calculate",
+    "body": {
+      "walls": {
+        "area": 0,
+        "workType": "wallpapering",
+        "material": "nonwoven"
+      }
+    },
+    "status": 400,
+    "expected": {
+      "status": 400
+    }
+  },
+  {
+    "name": "10 · Резерв 51 %",
+    "path": "/api/v1/workplan/calculate",
+    "body": {
+      "walls": {
+        "area": 36,
+        "workType": "wallpapering",
+        "material": "nonwoven"
+      },
+      "bufferPercent": 51
+    },
+    "status": 400,
+    "expected": {
+      "status": 400
+    }
+  },
+  {
+    "name": "11 · Справочники",
+    "path": "/api/v1/room/norms",
+    "body": null,
+    "status": 200,
+    "expected": {
+      "work.length": 10,
+      "materials.length": 8
+    }
+  },
+  {
+    "name": "12 · Итог комнаты",
+    "path": "/api/v1/room/calculate",
+    "body": {
+      "ceiling": {
+        "area": 12,
+        "workType": "painting",
+        "material": "waterBased"
+      },
+      "walls": {
+        "area": 36,
+        "workType": "wallpapering",
+        "material": "nonwoven"
+      },
+      "floor": {
+        "area": 12,
+        "workType": "tiling",
+        "material": "ceramic"
+      },
+      "bufferPercent": 0,
+      "reservePercent": 10,
+      "roundToPack": true,
+      "includeEstimate": false
+    },
+    "status": 200,
+    "expected": {
+      "plan.totalMinutes": 1368,
+      "purchases.length": 3,
+      "purchases.0.supply.quantity": 5,
+      "purchases.1.supply.quantity": 40,
+      "purchases.2.supply.quantity": 13.2,
+      "estimateStatus": "notRequested",
+      "totalRub": null
+    }
+  },
+  {
+    "name": "13 · Общая краска",
+    "path": "/api/v1/room/calculate",
+    "body": {
+      "ceiling": {
+        "area": 8,
+        "workType": "painting",
+        "material": "waterBased"
+      },
+      "walls": {
+        "area": 8,
+        "workType": "painting",
+        "material": "waterBased"
+      }
+    },
+    "status": 200,
+    "expected": {
+      "purchases.length": 1,
+      "purchases.0.supply.quantity": 5,
+      "plan.totalMinutes": 264
+    }
+  },
+  {
+    "name": "14 · Нет поверхностей",
+    "path": "/api/v1/room/calculate",
+    "body": {},
+    "status": 400,
+    "expected": {}
+  },
+  {
+    "name": "15 · Смета для плитки",
+    "path": "/api/v1/room/calculate",
+    "body": {
+      "floor": {
+        "area": 12,
+        "workType": "tiling",
+        "material": "ceramic"
+      },
+      "includeEstimate": true
+    },
+    "status": 200,
+    "expected": {
+      "plan.totalMinutes": 432,
+      "purchases.0.supply.quantity": 13.2
+    }
+  }
+]

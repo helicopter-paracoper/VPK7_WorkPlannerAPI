@@ -1,0 +1,21 @@
+{
+  "ceiling": {
+    "area": 12,
+    "workType": "painting",
+    "material": "waterBased"
+  },
+  "walls": {
+    "area": 36,
+    "workType": "wallpapering",
+    "material": "nonwoven"
+  },
+  "floor": {
+    "area": 12,
+    "workType": "tiling",
+    "material": "ceramic"
+  },
+  "bufferPercent": 0,
+  "reservePercent": 10,
+  "roundToPack": true,
+  "includeEstimate": false
+}

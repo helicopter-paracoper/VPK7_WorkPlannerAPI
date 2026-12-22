@@ -1,0 +1,95 @@
+{
+  "plan": {
+    "items": [
+      {
+        "surface": "ceiling",
+        "workType": "painting",
+        "material": "waterBased",
+        "minutesPerM2": 18,
+        "area": 12,
+        "minutes": 216,
+        "laborCost": null
+      },
+      {
+        "surface": "walls",
+        "workType": "wallpapering",
+        "material": "nonwoven",
+        "minutesPerM2": 20,
+        "area": 36,
+        "minutes": 720,
+        "laborCost": null
+      },
+      {
+        "surface": "floor",
+        "workType": "tiling",
+        "material": "ceramic",
+        "minutesPerM2": 36,
+        "area": 12,
+        "minutes": 432,
+        "laborCost": null
+      }
+    ],
+    "baseMinutes": 1368,
+    "estimatedLaborCost": null,
+    "priceAvailable": null,
+    "bufferMinutes": 0,
+    "totalMinutes": 1368,
+    "totalHours": 22.8,
+    "workingDays": 3
+  },
+  "purchases": [
+    {
+      "material": "waterBased",
+      "workType": "painting",
+      "area": 12,
+      "supply": {
+        "materialId": 2,
+        "baseQuantity": 3,
+        "quantityWithReserve": 3.3,
+        "packageCount": 1,
+        "quantity": 5,
+        "unit": "л",
+        "estimatedCost": null,
+        "priceAvailable": null
+      },
+      "estimateRub": null,
+      "note": null
+    },
+    {
+      "material": "nonwoven",
+      "workType": "wallpapering",
+      "area": 36,
+      "supply": {
+        "materialId": 5,
+        "baseQuantity": 36,
+        "quantityWithReserve": 39.6,
+        "packageCount": 4,
+        "quantity": 40,
+        "unit": "м²",
+        "estimatedCost": null,
+        "priceAvailable": null
+      },
+      "estimateRub": null,
+      "note": null
+    },
+    {
+      "material": "ceramic",
+      "workType": "tiling",
+      "area": 12,
+      "supply": {
+        "materialId": 1,
+        "baseQuantity": 12,
+        "quantityWithReserve": 13.2,
+        "packageCount": 11,
+        "quantity": 13.2,
+        "unit": "м²",
+        "estimatedCost": null,
+        "priceAvailable": null
+      },
+      "estimateRub": null,
+      "note": null
+    }
+  ],
+  "estimateStatus": "notRequested",
+  "totalRub": null
+}

@@ -1,0 +1,577 @@
+{
+  "info": {
+    "name": "Work Planner Room · Практики 4–6",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5042"
+    },
+    {
+      "key": "maxMs",
+      "value": "3000"
+    },
+    {
+      "key": "estimateStatus",
+      "value": "disabled"
+    }
+  ],
+  "item": [
+    {
+      "name": "04 · Основной API",
+      "item": [
+        {
+          "name": "01 · Все нормы",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/workplan/norms",
+            "description": "Ожидается HTTP 200. Проверяемые поля или длина массива в JSON — {\"length\":10,\"0.surface\":\"ceiling\"}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {\"length\":10,\"0.surface\":\"ceiling\"};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 · Только стены",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/workplan/norms/walls",
+            "description": "Ожидается HTTP 200. Проверяемые поля или длина массива в JSON — {\"length\":5,\"0.surface\":\"walls\"}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {\"length\":5,\"0.surface\":\"walls\"};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 · Нет поверхности",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/workplan/norms/roof",
+            "description": "Ожидается HTTP 404. Проверяемые поля или длина массива в JSON — {\"message\":\"Поверхность не найдена.\"}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {\"message\":\"Поверхность не найдена.\"};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 · Флизелиновые обои",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/workplan/calculate",
+            "description": "Ожидается HTTP 200. Проверяемые поля или длина массива в JSON — {\"totalMinutes\":720,\"workingDays\":2,\"items.0.material\":\"nonwoven\"}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walls\": {\n    \"area\": 36,\n    \"workType\": \"wallpapering\",\n    \"material\": \"nonwoven\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {\"totalMinutes\":720,\"workingDays\":2,\"items.0.material\":\"nonwoven\"};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 · Виниловые обои",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/workplan/calculate",
+            "description": "Ожидается HTTP 200. Проверяемые поля или длина массива в JSON — {\"totalMinutes\":900}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walls\": {\n    \"area\": 36,\n    \"workType\": \"wallpapering\",\n    \"material\": \"vinyl\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {\"totalMinutes\":900};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 · Три поверхности",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/workplan/calculate",
+            "description": "Ожидается HTTP 200. Проверяемые поля или длина массива в JSON — {\"totalMinutes\":1505,\"workingDays\":4,\"bufferMinutes\":137}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ceiling\": {\n    \"area\": 12,\n    \"workType\": \"painting\",\n    \"material\": \"waterBased\"\n  },\n  \"walls\": {\n    \"area\": 36,\n    \"workType\": \"wallpapering\",\n    \"material\": \"nonwoven\"\n  },\n  \"floor\": {\n    \"area\": 12,\n    \"workType\": \"tiling\",\n    \"material\": \"ceramic\"\n  },\n  \"bufferPercent\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {\"totalMinutes\":1505,\"workingDays\":4,\"bufferMinutes\":137};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 · Пустая комната",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/workplan/calculate",
+            "description": "Ожидается HTTP 400. Проверяемые поля или длина массива в JSON — {\"message\":\"Выберите хотя бы одну поверхность.\"}",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {\"message\":\"Выберите хотя бы одну поверхность.\"};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 · Обои на полу",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/workplan/calculate",
+            "description": "Ожидается HTTP 400. Проверяемые поля или длина массива в JSON — {\"message\":\"Недопустимая работа или материал для floor\"}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"floor\": {\n    \"area\": 36,\n    \"workType\": \"wallpapering\",\n    \"material\": \"nonwoven\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {\"message\":\"Недопустимая работа или материал для floor\"};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 · Площадь равна нулю",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/workplan/calculate",
+            "description": "Ожидается HTTP 400. Проверяемые поля или длина массива в JSON — {\"status\":400}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walls\": {\n    \"area\": 0,\n    \"workType\": \"wallpapering\",\n    \"material\": \"nonwoven\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {\"status\":400};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 · Резерв 51 %",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/workplan/calculate",
+            "description": "Ожидается HTTP 400. Проверяемые поля или длина массива в JSON — {\"status\":400}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"walls\": {\n    \"area\": 36,\n    \"workType\": \"wallpapering\",\n    \"material\": \"nonwoven\"\n  },\n  \"bufferPercent\": 51\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {\"status\":400};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 · Интеграция",
+      "item": [
+        {
+          "name": "11 · Справочники",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/room/norms",
+            "description": "Ожидается HTTP 200. Проверяемые поля или длина массива в JSON — {\"work.length\":10,\"materials.length\":8}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {\"work.length\":10,\"materials.length\":8};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12 · Итог комнаты",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/room/calculate",
+            "description": "Ожидается HTTP 200. Проверяемые поля или длина массива в JSON — {\"plan.totalMinutes\":1368,\"purchases.length\":3,\"purchases.0.supply.quantity\":5,\"purchases.1.supply.quantity\":40,\"purchases.2.supply.quantity\":13.2,\"estimateStatus\":\"notRequested\",\"totalRub\":null}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ceiling\": {\n    \"area\": 12,\n    \"workType\": \"painting\",\n    \"material\": \"waterBased\"\n  },\n  \"walls\": {\n    \"area\": 36,\n    \"workType\": \"wallpapering\",\n    \"material\": \"nonwoven\"\n  },\n  \"floor\": {\n    \"area\": 12,\n    \"workType\": \"tiling\",\n    \"material\": \"ceramic\"\n  },\n  \"bufferPercent\": 0,\n  \"reservePercent\": 10,\n  \"roundToPack\": true,\n  \"includeEstimate\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {\"plan.totalMinutes\":1368,\"purchases.length\":3,\"purchases.0.supply.quantity\":5,\"purchases.1.supply.quantity\":40,\"purchases.2.supply.quantity\":13.2,\"estimateStatus\":\"notRequested\",\"totalRub\":null};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "13 · Общая краска",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/room/calculate",
+            "description": "Ожидается HTTP 200. Проверяемые поля или длина массива в JSON — {\"purchases.length\":1,\"purchases.0.supply.quantity\":5,\"plan.totalMinutes\":264}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ceiling\": {\n    \"area\": 8,\n    \"workType\": \"painting\",\n    \"material\": \"waterBased\"\n  },\n  \"walls\": {\n    \"area\": 8,\n    \"workType\": \"painting\",\n    \"material\": \"waterBased\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {\"purchases.length\":1,\"purchases.0.supply.quantity\":5,\"plan.totalMinutes\":264};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "14 · Нет поверхностей",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/room/calculate",
+            "description": "Ожидается HTTP 400. Проверяемые поля или длина массива в JSON — {}",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "15 · Смета для плитки",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/room/calculate",
+            "description": "Ожидается HTTP 200. Проверяемые поля или длина массива в JSON — {\"plan.totalMinutes\":432,\"purchases.0.supply.quantity\":13.2}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"floor\": {\n    \"area\": 12,\n    \"workType\": \"tiling\",\n    \"material\": \"ceramic\"\n  },\n  \"includeEstimate\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Время отклика\", () => pm.expect(pm.response.responseTime).to.be.below(Number(pm.collectionVariables.get(\"maxMs\"))));",
+                  "const actual = pm.response.json();",
+                  "const expected = {\"plan.totalMinutes\":432,\"purchases.0.supply.quantity\":13.2};",
+                  "for (const [k,v] of Object.entries(expected)) {",
+                  "  pm.test(k, () => pm.expect(k.split(\".\").reduce((o,p)=>o[p],actual)).to.eql(v));",
+                  "}",
+                  "pm.test(\"Статус сметы\",()=>{const s=pm.collectionVariables.get(\"estimateStatus\"); pm.expect(actual.estimateStatus).to.eql(s); pm.expect(actual.totalRub).to.eql(s===\"complete\"?18420:null);});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
